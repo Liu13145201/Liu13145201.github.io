@@ -30,6 +30,15 @@
     <script src="/libs/jquery/jquery.min.js"></script>
 
 <meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="My Blog" type="application/atom+xml">
+
+    <!-- OFFLINE-APLAYER-STYLE -->
+    <link rel="stylesheet" type="text/css" href="/libs/aplayer/APlayer.min.css">
+    <style>
+        .aplayer.aplayer-fixed { z-index: 999; }
+        .aplayer .aplayer-lrc p { font-size: 12px; font-weight: 700; line-height: 16px !important; }
+        .aplayer .aplayer-lrc p.aplayer-lrc-current { font-size: 15px; color: #42b983; }
+    </style>
+    <!-- OFFLINE-APLAYER-STYLE-END -->
 </head>
 
 
@@ -659,6 +668,13 @@ $(function () {
     
     <script src="/libs/instantpage/instantpage.js" type="module"></script>
     
+
+
+<!-- OFFLINE-APLAYER-START -->
+<div id="aplayer"></div>
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<script src="/js/offline-aplayer.js"></script>
+<!-- OFFLINE-APLAYER-END -->
 
 </body>
 

@@ -30,6 +30,7 @@
     <script src="/libs/jquery/jquery.min.js"></script>
 
 <meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="My Blog" type="application/atom+xml">
+
     <!-- OFFLINE-APLAYER-STYLE -->
     <link rel="stylesheet" type="text/css" href="/libs/aplayer/APlayer.min.css">
     <style>
@@ -968,83 +969,11 @@ $(function () {
 
     
     <script src="/libs/instantpage/instantpage.js" type="module"></script>
+
 <!-- OFFLINE-APLAYER-START -->
 <div id="aplayer"></div>
 <script src="/libs/aplayer/APlayer.min.js"></script>
-<script>
-(function () {
-  var el = document.getElementById('aplayer');
-  if (!el || typeof APlayer === 'undefined') return;
-  new APlayer({
-    container: el,
-    fixed: true,
-    mini: true,
-    autoplay: false,
-    theme: '#42b983',
-    loop: 'all',
-    order: 'list',
-    preload: 'none',
-    volume: 0.7,
-    listFolded: true,
-    audio: [
-  {
-    "name": "挪威的森林 (口琴)",
-    "artist": "园园、Tenholes蓝调口琴",
-    "url": "/medias/music/%E5%9B%AD%E5%9B%AD%20-%20%E6%8C%AA%E5%A8%81%E7%9A%84%E6%A3%AE%E6%9E%97%20(%E5%8F%A3%E7%90%B4).mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "500Miles 五百里路 (口琴版)",
-    "artist": "园园",
-    "url": "/medias/music/%E5%9B%AD%E5%9B%AD%20-%20500Miles%20%E4%BA%94%E7%99%BE%E9%87%8C%E8%B7%AF%20(%E5%8F%A3%E7%90%B4%E7%89%88).mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "Summer (菊次郎的夏天)(PIANO VER.)",
-    "artist": "久石让",
-    "url": "/medias/music/%E4%B9%85%E7%9F%B3%E8%AE%A9%20-%20Summer%20(%E8%8F%8A%E6%AC%A1%E9%83%8E%E7%9A%84%E5%A4%8F%E5%A4%A9)(PIANO%20VER.).mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "小夜曲",
-    "artist": "Franz Schubert",
-    "url": "/medias/music/Franz%20%20Schubert%20-%20%E5%B0%8F%E5%A4%9C%E6%9B%B2.mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "Bella Ciao",
-    "artist": "Sam Wood",
-    "url": "/medias/music/Sam%20Wood%20-%20Bella%20Ciao.mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "Bella Ciao",
-    "artist": "Yves Montand",
-    "url": "/medias/music/Yves%20Montand%20-%20Bella%20Ciao.mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "男孩 (Live)",
-    "artist": "梁博",
-    "url": "/medias/music/%E6%A2%81%E5%8D%9A%20-%20%E7%94%B7%E5%AD%A9%20(Live).mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "FLASH",
-    "artist": "Perfume",
-    "url": "/medias/music/Perfume%20-%20FLASH.mp3",
-    "cover": "/medias/avatar.jpg"
-  },
-  {
-    "name": "世末歌者",
-    "artist": "乐正绫、洛天依",
-    "url": "/medias/music/%E4%B9%90%E6%AD%A3%E7%BB%AB%E3%80%81%E6%B4%9B%E5%A4%A9%E4%BE%9D%20-%20%E4%B8%96%E6%9C%AB%E6%AD%8C%E8%80%85.mp3",
-    "cover": "/medias/avatar.jpg"
-  }
-]
-  });
-})();
-</script>
+<script src="/js/offline-aplayer.js"></script>
 <!-- OFFLINE-APLAYER-END -->
 
 </body>

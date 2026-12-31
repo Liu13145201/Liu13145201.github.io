@@ -30,6 +30,15 @@
     <script src="/libs/jquery/jquery.min.js"></script>
 
 <meta name="generator" content="Hexo 5.4.0"><link rel="alternate" href="/atom.xml" title="My Blog" type="application/atom+xml">
+
+    <!-- OFFLINE-APLAYER-STYLE -->
+    <link rel="stylesheet" type="text/css" href="/libs/aplayer/APlayer.min.css">
+    <style>
+        .aplayer.aplayer-fixed { z-index: 999; }
+        .aplayer .aplayer-lrc p { font-size: 12px; font-weight: 700; line-height: 16px !important; }
+        .aplayer .aplayer-lrc p.aplayer-lrc-current { font-size: 15px; color: #42b983; }
+    </style>
+    <!-- OFFLINE-APLAYER-STYLE-END -->
 </head>
 
 
@@ -485,7 +494,7 @@
             <div id="articleContent">
 <h2 id="封存说明"><a href="#封存说明" class="headerlink" title="封存说明"></a>封存说明</h2>
 <p>本站点基于 <strong>Hexo 5.4.0</strong> 与 <strong>hexo-theme-matery</strong> 搭建，线上原仓库（<code>Liu13145201/Liu13145201.github.io</code>，<code>master</code> 分支）最后一次部署停更于 <strong>2021-08-16</strong>（commit <code>04de69d</code>）。</p>
-<p>2026-12-31 对线上归档版本进行全面只读体检与静态产物级修复后，正式将本站作为 2021 年技术记忆的怀旧封存版本保留。</p>
+<p>2026-12-31 对线上归档版本进行全面只读体检与静态产物级修复后，正式将本站作为 2021 年技术记忆的封存版本保留。</p>
 
 <h2 id="2026-12-31-体检发现的问题清单"><a href="#2026-12-31-体检发现的问题清单" class="headerlink" title="2026-12-31 体检发现的问题清单"></a>2026-12-31 体检发现的问题清单</h2>
 <ul>
@@ -1182,6 +1191,13 @@ $(function () {
     
     <script src="/libs/instantpage/instantpage.js" type="module"></script>
     
+
+
+<!-- OFFLINE-APLAYER-START -->
+<div id="aplayer"></div>
+<script src="/libs/aplayer/APlayer.min.js"></script>
+<script src="/js/offline-aplayer.js"></script>
+<!-- OFFLINE-APLAYER-END -->
 
 </body>
 
