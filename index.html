@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>【杂记】</title>
-<meta name="description" content="夏风穿过林梢，将零散的思绪写进纸页。">
+<title>杂记</title>
+<meta name="description" content="随便记点日常和折腾。">
 <meta name="author" content="Liu13145201">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -32,7 +32,7 @@
   <header class="gs-header" id="gs-header">
   <div class="gs-nav-inner">
     <a class="gs-brand" href="/">
-      <span class="gs-brand-title">【杂记】</span>
+      <span class="gs-brand-title">杂记</span>
     </a>
 
     <nav class="gs-nav-links" aria-label="主导航">
@@ -109,7 +109,7 @@
     <section class="gs-hero has-custom-hero">
   
     <div class="gs-hero-plate">
-      <img class="gs-hero-plate-img" src="/images/hero-summer.jpg" alt="【杂记】">
+      <img class="gs-hero-plate-img" src="/images/hero-summer.jpg" alt="杂记">
       <div class="gs-hero-plate-wash"></div>
     </div>
   
@@ -123,13 +123,31 @@
 
   <div class="gs-hero-inner">
     <div class="gs-hero-title-row">
-      <h1 class="gs-hero-title">【杂记】</h1>
-      
-        <span class="gs-hero-seal" aria-hidden="true">夏の日</span>
-      
+      <h1 class="gs-hero-title">杂记</h1>
+      <span class="gs-hero-seal" id="gs-season-seal" aria-hidden="true">冬の日</span>
     </div>
     <div class="gs-hero-rule" aria-hidden="true"></div>
-    <p class="gs-hero-subtitle">夏风穿过林梢，将零散的思绪写进纸页。</p>
+    <p class="gs-hero-subtitle" id="gs-season-subtitle">随便记点日常和折腾。</p>
+    <script>
+      (function () {
+        var sealEl = document.getElementById('gs-season-seal');
+        var subEl = document.getElementById('gs-season-subtitle');
+        if (!sealEl || !subEl) return;
+        var month = new Date().getMonth() + 1;
+        var season;
+        if (month >= 3 && month <= 5) {
+          season = { seal: '春の日', subtitle: '天暖了，想到什么写什么。' };
+        } else if (month >= 6 && month <= 8) {
+          season = { seal: '夏の日', subtitle: '夏天很长，随便记点日常。' };
+        } else if (month >= 9 && month <= 11) {
+          season = { seal: '秋の日', subtitle: '天气凉快，适合折腾和记录。' };
+        } else {
+          season = { seal: '冬の日', subtitle: '天冷了，窝在屋里留个档。' };
+        }
+        sealEl.textContent = season.seal;
+        subEl.textContent = season.subtitle;
+      })();
+    </script>
   </div>
 </section>
 
