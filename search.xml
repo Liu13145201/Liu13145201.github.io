@@ -5,7 +5,49 @@
       <title>修复与封存日志</title>
       <link href="/2026/12/31/xiu-fu-yu-feng-cun-ri-zhi/"/>
       <url>/2026/12/31/xiu-fu-yu-feng-cun-ri-zhi/</url>
-      <content type="html"><![CDATA[<p>本篇将记录 2021 老站的全面体检与 2026-12-31 封存修复清单，待首页背景图与本地音乐配置完成后补充完整内容。</p>]]></content>
+      <content type="html"><![CDATA[<h2 id="封存说明"><a href="#封存说明" class="headerlink" title="封存说明"></a>封存说明</h2>
+<p>本站点基于 <strong>Hexo 5.4.0</strong> 与 <strong>hexo-theme-matery</strong> 搭建，线上原仓库（<code>Liu13145201/Liu13145201.github.io</code>，<code>master</code> 分支）最后一次部署停更于 <strong>2021-08-16</strong>（commit <code>04de69d</code>）。</p>
+<p>2026-12-31 对线上归档版本进行全面只读体检与静态产物级修复后，正式将本站作为 2021 年技术记忆的怀旧封存版本保留。</p>
+
+<h2 id="2026-12-31-体检发现的问题清单"><a href="#2026-12-31-体检发现的问题清单" class="headerlink" title="2026-12-31 体检发现的问题清单"></a>2026-12-31 体检发现的问题清单</h2>
+<ul>
+  <li><strong>本地路径裂图与路径泄漏（严重）</strong>：《Jupyter Notebook更改储存路径及汉化工具栏、安装插件的方法》一文内 4 张配图仍引用本地 Markdown 编辑器缓存路径（暴露本机用户名路径），浏览器全部拒绝加载。</li>
+  <li><strong>导航与页面 404（严重）</strong>：主导航“分类”（<code>/categories/</code>）返回 HTTP 404；<code>/contact/</code> 页面请求缺失的 <code>/css/style.css</code> 返回 404 且未配置评论参数、正文为空壳；根目录缺少 <code>404.html</code>、<code>robots.txt</code> 与 <code>sitemap.xml</code>。</li>
+  <li><strong>第三方服务与外链故障</strong>：第三方不蒜子访问统计接口返回 HTTP 502 导致阅读量/访问量区域长期空白；首页酷狗 MetingJS 歌单（<code>id="4115364"</code>）音频流与封面接口返回 404/500 并反复自动切歌拖慢页面加载；明文 HTTP 百度推送脚本（<code>http://push.zhanzhang.baidu.com/push.js</code>）存在混合内容风险；第三方百度统计外链脚本在当前网络下易超时。</li>
+  <li><strong>隐私与排版细节瑕疵</strong>：全站社交栏暴露个人 QQ 私有协议链接与 QQ 邮箱；页脚版权年份出现 <code>2020 - 2026 2020</code> 重复拼接；<code>/about/</code> 页“程序设计 5%”技能条容器过窄导致文字被截断；原版封面存在 旧版飞马横幅图与默认封面图及 <code>rainbow</code> 粉红渐变覆盖遮罩。</li>
+</ul>
+
+<h2 id="修复与调整明细（由-Antigravity-协助排查与执行）"><a href="#修复与调整明细（由-Antigravity-协助排查与执行）" class="headerlink" title="修复与调整明细（由 Antigravity 协助排查与执行）"></a>修复与调整明细（由 Antigravity 协助排查与执行）</h2>
+<ol>
+  <li><strong>文章配图修复</strong>：从历史备份中恢复 4 张截图至站内 <code>/img/posts/</code> 目录，并替换文章 HTML、<code>search.xml</code> 与 <code>atom.xml</code> 中的全部本地磁盘缓存路径。</li>
+  <li><strong>缺失页面与 SEO 文件补齐</strong>：补建 <code>/categories/index.html</code>（注明原版未设分类并提供归档与标签跳转）、修复 <code>/contact/index.html</code> 为静态封存说明页、复制生成根目录 <code>/404.html</code>，补全首页 <code>description</code> 元标签并生成 <code>robots.txt</code> 与 <code>sitemap.xml</code>。</li>
+  <li><strong>清理失效脚本与隐私信息</strong>：全站移除失效的不蒜子统计、百度推送、百度统计及个人 QQ / QQ 邮箱外链；修正页脚版权为 <code>Copyright © 2021 - 2026 Liu13145201</code>；调整 <code>/about/</code> 页文章计数为 <code>4</code> 并修正“程序设计 5%”进度条文字不截断显示。</li>
+  <li><strong>屏蔽飞马图并重做封面遮罩</strong>：移除全站对旧版飞马横幅图与默认封面图的引用，关闭原版 <code>.bg-cover:after</code> 的 <code>rainbow</code> 粉红渐变动画；在 <code>css/matery.css</code> 固化 3 档遮罩样式，并通过 <code>/js/banner-theme.js</code> 按自然日连续轮换剩余 6 张背景图并自动配对遮罩：
+    <ul>
+      <li><code>0.jpg</code> / <code>4.jpg</code>（雪山）：冷调蓝灰遮罩 <code>banner-mask-cool</code>（<code>rgba(15, 23, 42, 0.35)</code>）</li>
+      <li><code>1.jpg</code>：中性微暗渐变 <code>banner-mask-dark</code>（<code>rgba(0,0,0,0.34) → rgba(0,0,0,0.22)</code>）</li>
+      <li><code>5.jpg</code>（云海）：轻档中性微暗 <code>banner-mask-dark-soft</code>（<code>rgba(0,0,0,0.30) → rgba(0,0,0,0.20)</code>）</li>
+      <li><code>2.jpg</code> / <code>6.jpg</code>：无滤镜原图直出 + 柔和文字投影 <code>banner-mask-none</code></li>
+    </ul>
+  </li>
+  <li><strong>纯离线本地 APlayer 音乐接入</strong>：移除失效的酷狗 MetingJS 外链，改用站内自带的 <code>/libs/aplayer/</code>（<code>fixed: true</code>、<code>mini: true</code>、<code>autoplay: false</code>、<code>preload: 'none'</code>）加载经 128kbps 立体声压缩处理的 9 首本地 MP3（总体积由 60.75 MB 压至 29.92 MB，存放于 <code>/medias/music/</code>）：
+    <ul>
+      <li><code>挪威的森林 (口琴)</code> — 园园、Tenholes蓝调口琴</li>
+      <li><code>500Miles 五百里路 (口琴版)</code> — 园园</li>
+      <li><code>Summer (菊次郎的夏天)(PIANO VER.)</code> — 久石让</li>
+      <li><code>小夜曲</code> — Franz Schubert</li>
+      <li><code>Bella Ciao</code> — Sam Wood</li>
+      <li><code>Bella Ciao</code> — Yves Montand</li>
+      <li><code>男孩 (Live)</code> — 梁博</li>
+      <li><code>FLASH</code> — Perfume</li>
+      <li><code>世末歌者</code> — 乐正绫、洛天依</li>
+    </ul>
+  </li>
+  <li><strong>怀旧原味保留</strong>：按封存约定，保留 2021 原版站点标题 <code>My Blog</code>、右上角丝带文案、3 篇早期文章正文、<code>/about/</code> 页个人设定（“早睡早起”、占位项目卡片与 <code>5%</code> 技能条）及 <code>/friends/</code> 占位友链。</li>
+</ol>
+
+<h2 id="后续去向"><a href="#后续去向" class="headerlink" title="后续去向"></a>后续去向</h2>
+<p>至此，2021 年老站已完成全面修复并就此定格封存。后续基于新版 Hexo 与 Fluid 主题搭建的新博客将独立部署在其他托管平台，不会覆盖本域名与原有历史记录。</p>]]></content>
       <tags>
         <tag> 说明 </tag>
       </tags>
