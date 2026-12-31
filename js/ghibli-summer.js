@@ -1,16 +1,50 @@
 (function () {
   'use strict';
 
+  /* 0. Seasonal Seal & Subtitle Sync (re-callable on PJAX home navigation) */
+  if (typeof window.__gsSyncSeason !== 'function') {
+    window.__gsSyncSeason = function () {
+      var sealEl = document.getElementById('gs-season-seal');
+      var subEl = document.getElementById('gs-season-subtitle');
+      if (!sealEl || !subEl) return;
+      var month = new Date().getMonth() + 1;
+      var season;
+      if (month >= 3 && month <= 5) {
+        season = { seal: '春の日', subtitle: '天暖了，想到什么写什么。' };
+      } else if (month >= 6 && month <= 8) {
+        season = { seal: '夏の日', subtitle: '夏天很长，随便记点日常。' };
+      } else if (month >= 9 && month <= 11) {
+        season = { seal: '秋の日', subtitle: '天气凉快，适合折腾和记录。' };
+      } else {
+        season = { seal: '冬の日', subtitle: '天冷了，窝在屋里留个档。' };
+      }
+      sealEl.textContent = season.seal;
+      subEl.textContent = season.subtitle;
+    };
+  }
+
   /* 1. Sticky Header Frosted Glass on Scroll (Homepage Transparent at Top) */
   var header = document.getElementById('gs-header');
-  var isHome = document.body.classList.contains('is-home');
-  if (header && isHome) {
-    var updateHeader = function () {
+  var activeTocUpdater = null;
+
+  function updateHeader() {
+    if (!header) return;
+    var isHome = document.body.classList.contains('is-home');
+    if (isHome) {
       header.classList.toggle('is-scrolled', window.scrollY > 40);
-    };
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
+    } else {
+      header.classList.add('is-scrolled');
+    }
   }
+
+  function onGlobalScroll() {
+    updateHeader();
+    if (typeof activeTocUpdater === 'function') {
+      activeTocUpdater();
+    }
+  }
+
+  window.addEventListener('scroll', onGlobalScroll, { passive: true });
 
   /* 2. Day / Night Theme Toggle */
   var THEME_KEY = 'ghibli_summer_theme';
@@ -30,6 +64,14 @@
   /* 3. Mobile Navigation Drawer */
   var menuBtn = document.getElementById('gs-menu-toggle');
   var mobileNav = document.getElementById('gs-mobile-nav');
+
+  function closeMobileNav() {
+    if (menuBtn && mobileNav) {
+      mobileNav.setAttribute('hidden', '');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   if (menuBtn && mobileNav) {
     menuBtn.addEventListener('click', function () {
       var isHidden = mobileNav.hasAttribute('hidden');
@@ -37,8 +79,7 @@
         mobileNav.removeAttribute('hidden');
         menuBtn.setAttribute('aria-expanded', 'true');
       } else {
-        mobileNav.setAttribute('hidden', '');
-        menuBtn.setAttribute('aria-expanded', 'false');
+        closeMobileNav();
       }
     });
   }
@@ -84,44 +125,48 @@
     container.appendChild(btn);
   }
 
-  var prose = document.getElementById('gs-article-prose');
-  if (prose) {
-    var highlights = prose.querySelectorAll('figure.highlight');
-    for (var i = 0; i < highlights.length; i++) {
-      var codeCell = highlights[i].querySelector('td.code pre') || highlights[i].querySelector('td.code');
-      attachCopyButton(highlights[i], codeCell);
+  function initPerPageFeatures() {
+    updateHeader();
+
+    var prose = document.getElementById('gs-article-prose');
+    if (prose) {
+      var highlights = prose.querySelectorAll('figure.highlight');
+      for (var i = 0; i < highlights.length; i++) {
+        var codeCell = highlights[i].querySelector('td.code pre') || highlights[i].querySelector('td.code');
+        attachCopyButton(highlights[i], codeCell);
+      }
+
+      var pres = prose.querySelectorAll('pre');
+      for (var j = 0; j < pres.length; j++) {
+        if (pres[j].closest('figure.highlight')) continue;
+        pres[j].classList.add('gs-plain-pre');
+        attachCopyButton(pres[j], pres[j].querySelector('code') || pres[j]);
+      }
     }
 
-    var pres = prose.querySelectorAll('pre');
-    for (var j = 0; j < pres.length; j++) {
-      if (pres[j].closest('figure.highlight')) continue;
-      pres[j].classList.add('gs-plain-pre');
-      attachCopyButton(pres[j], pres[j].querySelector('code') || pres[j]);
-    }
-  }
-
-  /* 5. Sticky TOC Active Link Highlight */
-  var tocCard = document.getElementById('gs-toc-card');
-  if (prose && tocCard) {
-    var tocLinks = tocCard.querySelectorAll('.toc-link');
-    var headings = prose.querySelectorAll('h1[id], h2[id], h3[id]');
-    if (tocLinks.length && headings.length) {
-      var updateActiveToc = function () {
-        var scrollPos = window.scrollY + 110;
-        var currentId = headings[0].id;
-        for (var k = 0; k < headings.length; k++) {
-          if (headings[k].offsetTop <= scrollPos) {
-            currentId = headings[k].id;
+    /* 5. Sticky TOC Active Link Highlight */
+    activeTocUpdater = null;
+    var tocCard = document.getElementById('gs-toc-card');
+    if (prose && tocCard) {
+      var tocLinks = tocCard.querySelectorAll('.toc-link');
+      var headings = prose.querySelectorAll('h1[id], h2[id], h3[id]');
+      if (tocLinks.length && headings.length) {
+        activeTocUpdater = function () {
+          var scrollPos = window.scrollY + 110;
+          var currentId = headings[0].id;
+          for (var k = 0; k < headings.length; k++) {
+            if (headings[k].offsetTop <= scrollPos) {
+              currentId = headings[k].id;
+            }
           }
-        }
-        for (var m = 0; m < tocLinks.length; m++) {
-          var href = tocLinks[m].getAttribute('href') || '';
-          var matched = href === '#' + encodeURIComponent(currentId) || href === '#' + currentId;
-          tocLinks[m].classList.toggle('is-active', matched);
-        }
-      };
-      window.addEventListener('scroll', updateActiveToc, { passive: true });
-      updateActiveToc();
+          for (var m = 0; m < tocLinks.length; m++) {
+            var href = tocLinks[m].getAttribute('href') || '';
+            var matched = href === '#' + encodeURIComponent(currentId) || href === '#' + currentId;
+            tocLinks[m].classList.toggle('is-active', matched);
+          }
+        };
+        activeTocUpdater();
+      }
     }
   }
 
@@ -235,4 +280,10 @@
       closeSearch();
     }
   });
+
+  window.__gsInitPage = initPerPageFeatures;
+  window.__gsCloseSearch = closeSearch;
+  window.__gsCloseMobileNav = closeMobileNav;
+
+  initPerPageFeatures();
 })();

@@ -25,6 +25,7 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
 <link rel="stylesheet" href="/css/ghibli-summer.css">
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -105,38 +106,25 @@
 </header>
 
 
-  <main class="gs-main" id="gs-main">
-    <div class="gs-container gs-narrow-wrap">
+  <div id="gs-pjax-container" class="gs-pjax-container">
+    <main class="gs-main" id="gs-main">
+      <div class="gs-container gs-narrow-wrap">
   <div class="gs-paper-sheet">
     <header class="gs-page-header">
       <h1 class="gs-page-title">标签索引</h1>
-      <p class="gs-page-subtitle">共 3 枚便签</p>
+      <p class="gs-page-subtitle">共 0 枚便签</p>
     </header>
 
     
-      <div class="gs-index-notes">
-        
-          <a class="gs-index-note" href="/tags/Jupyter-Notebook/">
-            <span># Jupyter Notebook</span>
-            <span class="gs-note-num">1</span>
-          </a>
-        
-          <a class="gs-index-note" href="/tags/%E6%9D%82%E8%AE%B0/">
-            <span># 杂记</span>
-            <span class="gs-note-num">1</span>
-          </a>
-        
-          <a class="gs-index-note" href="/tags/%E8%AF%B4%E6%98%8E/">
-            <span># 说明</span>
-            <span class="gs-note-num">2</span>
-          </a>
-        
+      <div class="gs-empty-box">
+        <p>暂未建立标签，可以先翻阅 <a href="/archives/">时间归档</a>。</p>
       </div>
     
   </div>
 </div>
 
-  </main>
+    </main>
+  </div>
 
   <footer class="gs-footer">
   <div class="gs-footer-colophon">
@@ -192,7 +180,12 @@
     </div>
   </div>
 
+  <div id="aplayer" class="gs-aplayer"></div>
+
   <script>window.__GS_SEARCH_URL__ = '/search.json';</script>
+  <script src="/libs/aplayer/APlayer.min.js"></script>
   <script src="/js/ghibli-summer.js"></script>
+  <script src="/js/pjax.js"></script>
+  <script src="/js/offline-aplayer.js"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
 <link rel="stylesheet" href="/css/ghibli-summer.css">
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -105,8 +106,9 @@
 </header>
 
 
-  <main class="gs-main" id="gs-main">
-    <section class="gs-hero has-custom-hero">
+  <div id="gs-pjax-container" class="gs-pjax-container">
+    <main class="gs-main" id="gs-main">
+      <section class="gs-hero has-custom-hero">
   
     <div class="gs-hero-plate">
       <img class="gs-hero-plate-img" src="/images/hero-summer.jpg" alt="杂记">
@@ -130,22 +132,27 @@
     <p class="gs-hero-subtitle" id="gs-season-subtitle">随便记点日常和折腾。</p>
     <script>
       (function () {
-        var sealEl = document.getElementById('gs-season-seal');
-        var subEl = document.getElementById('gs-season-subtitle');
-        if (!sealEl || !subEl) return;
-        var month = new Date().getMonth() + 1;
-        var season;
-        if (month >= 3 && month <= 5) {
-          season = { seal: '春の日', subtitle: '天暖了，想到什么写什么。' };
-        } else if (month >= 6 && month <= 8) {
-          season = { seal: '夏の日', subtitle: '夏天很长，随便记点日常。' };
-        } else if (month >= 9 && month <= 11) {
-          season = { seal: '秋の日', subtitle: '天气凉快，适合折腾和记录。' };
-        } else {
-          season = { seal: '冬の日', subtitle: '天冷了，窝在屋里留个档。' };
+        if (typeof window.__gsSyncSeason !== 'function') {
+          window.__gsSyncSeason = function () {
+            var sealEl = document.getElementById('gs-season-seal');
+            var subEl = document.getElementById('gs-season-subtitle');
+            if (!sealEl || !subEl) return;
+            var month = new Date().getMonth() + 1;
+            var season;
+            if (month >= 3 && month <= 5) {
+              season = { seal: '春の日', subtitle: '天暖了，想到什么写什么。' };
+            } else if (month >= 6 && month <= 8) {
+              season = { seal: '夏の日', subtitle: '夏天很长，随便记点日常。' };
+            } else if (month >= 9 && month <= 11) {
+              season = { seal: '秋の日', subtitle: '天气凉快，适合折腾和记录。' };
+            } else {
+              season = { seal: '冬の日', subtitle: '天冷了，窝在屋里留个档。' };
+            }
+            sealEl.textContent = season.seal;
+            subEl.textContent = season.subtitle;
+          };
         }
-        sealEl.textContent = season.seal;
-        subEl.textContent = season.subtitle;
+        window.__gsSyncSeason();
       })();
     </script>
   </div>
@@ -157,7 +164,7 @@
 <div class="gs-container gs-stream-wrap">
   <div class="gs-stream-head">
     <span class="gs-stream-label">目录手札</span>
-    <span class="gs-stream-meta">共 3 篇</span>
+    <span class="gs-stream-meta">共 1 篇</span>
   </div>
 
   <div class="gs-sheet-list">
@@ -165,92 +172,28 @@
       
       <article class="gs-sheet">
         <div class="gs-sheet-stamp">
-          <time datetime="2021-08-16T07:52:33.000Z">
-            <span class="gs-stamp-day">16</span>
-            <span class="gs-stamp-ym">AUG · 2021</span>
+          <time datetime="2026-12-31T14:57:23.000Z">
+            <span class="gs-stamp-day">31</span>
+            <span class="gs-stamp-ym">DEC · 2026</span>
           </time>
         </div>
 
         <div class="gs-sheet-body">
           <h2 class="gs-sheet-title">
-            <a href="/2021/08/16/jupyter-notebook-bu-fen-wen-ti-jie-jue-fang-an/">Jupyter Notebook更改储存路径及汉化工具栏、安装插件的方法</a>
+            <a href="/2026/12/31/zhe-teng-wan-xin-bo-ke-de-shen-ye-yi-ran-bu-zhi-dao-xie-sha/">折腾完新博客的深夜，依然不知道写啥</a>
           </h2>
-          <p class="gs-sheet-excerpt">Jupyter Notebook更改储存路径及汉化工具栏、安装插件的方法更改储存路径 找到配置文件–jupyter_notebook_config.py 对应路径：C:\Users\用户名\.jupyter\jupyter_notebo…</p>
+          <p class="gs-sheet-excerpt">怎么好像每次都是这样。 21年第一次折腾完博客的时候，也是大半夜，憋了半天只写出一句「完全不知道写啥」。五年后重新搭了个新站，历史重演，困得要死，还是不知道第一篇该写点什么。 倒也不是到晚上大脑就转不动了，相反，脑子里的废话还能源源不断…</p>
 
           <div class="gs-sheet-foot">
             <div class="gs-note-tags">
               
+                
+                  <a class="gs-note-tag is-cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+                
               
-                
-                  <a class="gs-note-tag" href="/tags/%E8%AF%B4%E6%98%8E/"># 说明</a>
-                
-                  <a class="gs-note-tag" href="/tags/Jupyter-Notebook/"># Jupyter Notebook</a>
-                
               
             </div>
-            <a class="gs-sheet-more" href="/2021/08/16/jupyter-notebook-bu-fen-wen-ti-jie-jue-fang-an/">翻阅 →</a>
-          </div>
-        </div>
-
-        
-      </article>
-    
-      
-      <article class="gs-sheet">
-        <div class="gs-sheet-stamp">
-          <time datetime="2021-08-15T05:50:36.000Z">
-            <span class="gs-stamp-day">15</span>
-            <span class="gs-stamp-ym">AUG · 2021</span>
-          </time>
-        </div>
-
-        <div class="gs-sheet-body">
-          <h2 class="gs-sheet-title">
-            <a href="/2021/08/15/hello-world/">Hello World</a>
-          </h2>
-          <p class="gs-sheet-excerpt">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using H…</p>
-
-          <div class="gs-sheet-foot">
-            <div class="gs-note-tags">
-              
-              
-                
-                  <a class="gs-note-tag" href="/tags/%E8%AF%B4%E6%98%8E/"># 说明</a>
-                
-              
-            </div>
-            <a class="gs-sheet-more" href="/2021/08/15/hello-world/">翻阅 →</a>
-          </div>
-        </div>
-
-        
-      </article>
-    
-      
-      <article class="gs-sheet">
-        <div class="gs-sheet-stamp">
-          <time datetime="2021-08-08T12:51:31.000Z">
-            <span class="gs-stamp-day">08</span>
-            <span class="gs-stamp-ym">AUG · 2021</span>
-          </time>
-        </div>
-
-        <div class="gs-sheet-body">
-          <h2 class="gs-sheet-title">
-            <a href="/2021/08/08/wo-de-di-yi-pian-ge-ren-bo-ke/">我的第一篇个人博客</a>
-          </h2>
-          <p class="gs-sheet-excerpt">我的第一篇个人博客完全不知道写啥。。。。。 现在是2021年8月8日</p>
-
-          <div class="gs-sheet-foot">
-            <div class="gs-note-tags">
-              
-              
-                
-                  <a class="gs-note-tag" href="/tags/%E6%9D%82%E8%AE%B0/"># 杂记</a>
-                
-              
-            </div>
-            <a class="gs-sheet-more" href="/2021/08/08/wo-de-di-yi-pian-ge-ren-bo-ke/">翻阅 →</a>
+            <a class="gs-sheet-more" href="/2026/12/31/zhe-teng-wan-xin-bo-ke-de-shen-ye-yi-ran-bu-zhi-dao-xie-sha/">翻阅 →</a>
           </div>
         </div>
 
@@ -262,7 +205,8 @@
   
 </div>
 
-  </main>
+    </main>
+  </div>
 
   <footer class="gs-footer">
   <div class="gs-footer-colophon">
@@ -318,7 +262,12 @@
     </div>
   </div>
 
+  <div id="aplayer" class="gs-aplayer"></div>
+
   <script>window.__GS_SEARCH_URL__ = '/search.json';</script>
+  <script src="/libs/aplayer/APlayer.min.js"></script>
   <script src="/js/ghibli-summer.js"></script>
+  <script src="/js/pjax.js"></script>
+  <script src="/js/offline-aplayer.js"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
 <link rel="stylesheet" href="/css/ghibli-summer.css">
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -105,8 +106,9 @@
 </header>
 
 
-  <main class="gs-main" id="gs-main">
-    <div class="gs-container gs-narrow-wrap">
+  <div id="gs-pjax-container" class="gs-pjax-container">
+    <main class="gs-main" id="gs-main">
+      <div class="gs-container gs-narrow-wrap">
   <div class="gs-paper-sheet gs-404-plate">
     <div class="gs-404-code-wrap">
       <span class="gs-404-code">404</span>
@@ -119,7 +121,8 @@
   </div>
 </div>
 
-  </main>
+    </main>
+  </div>
 
   <footer class="gs-footer">
   <div class="gs-footer-colophon">
@@ -175,7 +178,12 @@
     </div>
   </div>
 
+  <div id="aplayer" class="gs-aplayer"></div>
+
   <script>window.__GS_SEARCH_URL__ = '/search.json';</script>
+  <script src="/libs/aplayer/APlayer.min.js"></script>
   <script src="/js/ghibli-summer.js"></script>
+  <script src="/js/pjax.js"></script>
+  <script src="/js/offline-aplayer.js"></script>
 </body>
 </html>

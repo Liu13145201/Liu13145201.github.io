@@ -25,6 +25,7 @@
   }
 })();
 </script>
+<link rel="stylesheet" href="/libs/aplayer/APlayer.min.css">
 <link rel="stylesheet" href="/css/ghibli-summer.css">
 
 <meta name="generator" content="Hexo 8.1.2"></head>
@@ -105,8 +106,9 @@
 </header>
 
 
-  <main class="gs-main" id="gs-main">
-    
+  <div id="gs-pjax-container" class="gs-pjax-container">
+    <main class="gs-main" id="gs-main">
+      
   <div class="gs-container gs-narrow-wrap">
     <article class="gs-paper-sheet">
       
@@ -116,9 +118,9 @@
             <h1 class="gs-page-title">Liu13145201</h1>
             <p class="gs-about-bio">在夏日的微风与纸页之间，记一点技术手札与生活片段。</p>
             <div class="gs-about-stats">
-              <span><strong>3</strong> 篇文章</span>
-              <span><strong>3</strong> 枚标签</span>
-              <span><strong>0</strong> 个分类</span>
+              <span><strong>1</strong> 篇文章</span>
+              <span><strong>0</strong> 枚标签</span>
+              <span><strong>1</strong> 个分类</span>
             </div>
           </div>
         </div>
@@ -132,7 +134,8 @@
   </div>
 
 
-  </main>
+    </main>
+  </div>
 
   <footer class="gs-footer">
   <div class="gs-footer-colophon">
@@ -188,7 +191,12 @@
     </div>
   </div>
 
+  <div id="aplayer" class="gs-aplayer"></div>
+
   <script>window.__GS_SEARCH_URL__ = '/search.json';</script>
+  <script src="/libs/aplayer/APlayer.min.js"></script>
   <script src="/js/ghibli-summer.js"></script>
+  <script src="/js/pjax.js"></script>
+  <script src="/js/offline-aplayer.js"></script>
 </body>
 </html>
