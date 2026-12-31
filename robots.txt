@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://Liu13145201.github.io/sitemap.xml
