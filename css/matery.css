@@ -2302,3 +2302,58 @@ footer .copy-right {
 header .brand-logo .logo-img {
   display: none;
 }
+
+
+/* === FINAL-BANNER-MASK-THEME-START === */
+/* Disable original Matery pink/rainbow cover animation and apply clean neutral default */
+.bg-cover:before,
+.bg-cover::before {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.bg-cover:after,
+.bg-cover::after {
+  -webkit-animation: none !important;
+  animation: none !important;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.22));
+}
+
+/* 方案1：中性微暗 */
+.bg-cover.banner-mask-dark:after,
+.bg-cover.banner-mask-dark::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.22)) !important;
+}
+
+/* 方案1-轻档：适配 5.jpg 暗调云海 */
+.bg-cover.banner-mask-dark-soft:after,
+.bg-cover.banner-mask-dark-soft::after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.20)) !important;
+}
+
+/* 方案2：冷调蓝灰（适配 0.jpg 与 4.jpg 雪山） */
+.bg-cover.banner-mask-cool:after,
+.bg-cover.banner-mask-cool::after {
+  background: rgba(15, 23, 42, 0.35) !important;
+}
+
+/* 方案3：无滤镜 + 柔和文字投影（适配 2.jpg 与 6.jpg） */
+.bg-cover.banner-mask-none:before,
+.bg-cover.banner-mask-none::before,
+.bg-cover.banner-mask-none:after,
+.bg-cover.banner-mask-none::after {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body.banner-theme-none header nav.nav-transparent a,
+body.banner-theme-none header nav.nav-transparent .brand-logo,
+body.banner-theme-none header nav.nav-transparent .brand-logo .logo-span,
+body.banner-theme-none header nav.nav-transparent i,
+.bg-cover.banner-mask-none .title,
+.bg-cover.banner-mask-none .description,
+.bg-cover.banner-mask-none .cover-btns a,
+.bg-cover.banner-mask-none .cover-social-link a {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.72) !important;
+}
+/* === FINAL-BANNER-MASK-THEME-END === */
